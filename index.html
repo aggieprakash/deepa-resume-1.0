@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepa Francis | SAP Ariba Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --bg-card: #111111;
+    --bg-card-hover: #1a1a1a;
+    --text-primary: #f5f5f7;
+    --text-secondary: #86868b;
+    --text-tertiary: #6e6e73;
+    --accent: #2997ff;
+    --accent-hover: #0077ed;
+    --accent-glow: rgba(41, 151, 255, 0.15);
+    --border: #1d1d1f;
+    --border-light: #2d2d2f;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --transition-fast: 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    --transition-medium: 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    --transition-slow: 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 0 48px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    transition: var(--transition-medium);
+  }
+
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+  }
+
+  .nav-logo:hover { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: var(--transition-fast);
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: var(--transition-medium);
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--text-primary); }
+  .nav-links a.active::after { width: 100%; }
+
+  /* Mobile nav toggle */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .nav-toggle span {
+    width: 20px;
+    height: 1.5px;
+    background: var(--text-primary);
+    transition: var(--transition-fast);
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 120px 48px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin-bottom: 48px;
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(41,151,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .monogram {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--accent) 0%, #0077ed 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 40px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: white;
+    box-shadow: 0 0 60px rgba(41,151,255,0.2);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero-name {
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+
+  .hero-location {
+    font-size: 15px;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .hero-location svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--text-tertiary);
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 980px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition-fast);
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn svg { width: 16px; height: 16px; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: scale(1.02);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border-light);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: var(--text-tertiary);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-indicator svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--text-tertiary);
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-8px); }
+    60% { transform: translateX(-50%) translateY(-4px); }
+  }
+
+  /* ===== ABOUT ===== */
+  #about { padding-top: 140px; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .about-text p:first-of-type {
+    font-size: 20px;
+    color: var(--text-primary);
+    font-weight: 400;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: var(--transition-medium);
+  }
+
+  .stat-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+  }
+
+  .stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-number .accent { color: var(--accent); }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  #experience { padding-top: 140px; }
+
+  .timeline {
+    position: relative;
+    padding-left: 48px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--border-light) 30%, var(--border-light) 70%, transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.3s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.5s; }
+
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -44px;
+    top: 6px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg-primary);
+    z-index: 1;
+  }
+
+  .timeline-item:first-child .timeline-dot {
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(41,151,255,0.4);
+  }
+
+  .timeline-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timeline-company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .company-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .company-logo.ey { background: linear-gradient(135deg, #2e2e38, #3a3a4a); color: #ffe600; }
+  .company-logo.infosys { background: linear-gradient(135deg, #0d3880, #1a5bc4); color: white; }
+  .company-logo.wipro { background: linear-gradient(135deg, #44146a, #6b2fa0); color: white; }
+
+  .company-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .company-info .role {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .timeline-date {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+
+  .timeline-location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin-bottom: 16px;
+  }
+
+  .timeline-location svg { width: 12px; height: 12px; stroke: var(--text-tertiary); }
+
+  .timeline-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .highlight-tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 980px;
+    background: rgba(41,151,255,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(41,151,255,0.15);
+    font-weight: 500;
+  }
+
+  .timeline-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .timeline-details.open { max-height: 600px; }
+
+  .timeline-details ul {
+    list-style: none;
+    padding: 16px 0;
+  }
+
+  .timeline-details li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding: 6px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .timeline-details li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+  }
+
+  .expand-btn {
+    font-size: 13px;
+    color: var(--accent);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: var(--transition-fast);
+    padding: 0;
+  }
+
+  .expand-btn:hover { color: var(--accent-hover); }
+
+  .expand-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform var(--transition-fast);
+  }
+
+  .expand-btn.open svg { transform: rotate(180deg); }
+
+  /* ===== EDUCATION ===== */
+  #education { padding-top: 140px; }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    transition: var(--transition-medium);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: var(--transition-medium);
+  }
+
+  .edu-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+  }
+
+  .edu-card:hover::before { opacity: 1; }
+
+  .edu-year {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .edu-degree {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+
+  .edu-school {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+
+  .edu-modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .module-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 980px;
+    background: rgba(255,255,255,0.04);
+    color: var(--text-tertiary);
+    border: 1px solid var(--border);
+  }
+
+  /* Certifications */
+  .certs-section { margin-top: 16px; }
+
+  .cert-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 12px;
+    transition: var(--transition-medium);
+  }
+
+  .cert-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-light);
+  }
+
+  .cert-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0054a8, #0077ed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cert-badge svg { width: 24px; height: 24px; stroke: white; fill: none; }
+
+  .cert-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+
+  .cert-info span {
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  /* ===== SKILLS ===== */
+  #skills { padding-top: 140px; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .skill-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    transition: var(--transition-medium);
+  }
+
+  .skill-group:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+  }
+
+  .skill-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .skill-icon svg { width: 22px; height: 22px; }
+
+  .skill-icon.app { background: rgba(41,151,255,0.12); }
+  .skill-icon.app svg { stroke: var(--accent); fill: none; }
+  .skill-icon.lang { background: rgba(48,209,88,0.12); }
+  .skill-icon.lang svg { stroke: #30d158; fill: none; }
+  .skill-icon.tools { background: rgba(255,159,10,0.12); }
+  .skill-icon.tools svg { stroke: #ff9f0a; fill: none; }
+
+  .skill-group h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .skill-item span {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .skill-bar-container {
+    width: 100px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+    width: 0;
+  }
+
+  .skill-bar.animated { width: var(--level); }
+
+  .skill-bar.blue { background: var(--accent); }
+  .skill-bar.green { background: #30d158; }
+  .skill-bar.orange { background: #ff9f0a; }
+
+  /* ===== SURPRISE: JOURNEY MAP ===== */
+  #journey { padding-top: 140px; }
+
+  .journey-track {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+    padding: 40px 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .journey-track::-webkit-scrollbar { display: none; }
+
+  .journey-node {
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+    position: relative;
+    padding: 0 16px;
+  }
+
+  .journey-node::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border-light);
+  }
+
+  .journey-node:first-child::before { left: 50%; }
+  .journey-node:last-child::before { right: 50%; }
+
+  .journey-pip {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin: 18px auto 20px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 8px rgba(41,151,255,0.3);
+  }
+
+  .journey-year {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .journey-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .journey-sublabel {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    padding-top: 140px;
+    padding-bottom: 80px;
+    text-align: center;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 28px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: var(--transition-medium);
+  }
+
+  .contact-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+  }
+
+  .contact-card svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--accent);
+    fill: none;
+  }
+
+  .contact-card span {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px 48px;
+    border-top: 0.5px solid var(--border);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 52px;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      padding: 24px;
+      gap: 20px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: flex; }
+
+    section { padding: 80px 24px; }
+    .hero-name { font-size: 40px; }
+    .hero-title { font-size: 18px; }
+    .section-title { font-size: 32px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; align-items: center; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <a href="#hero" class="nav-logo">DF</a>
+  <div class="nav-toggle" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="monogram">DF</div>
+    <h1 class="hero-name">Deepa Francis</h1>
+    <p class="hero-title">Senior SAP Ariba Consultant</p>
+    <p class="hero-location">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+      Dublin, Ireland
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:deepafrancis37@gmail.com" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        Get In Touch
+      </a>
+      <a href="https://www.linkedin.com/in/deepa-francis-569688109/" target="_blank" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="reveal">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label">About</p>
+      <h2 class="section-title">Sourcing meets<br>strategy.</h2>
+      <div class="section-divider"></div>
+      <p>SAP Ariba Consultant with over 8 years of experience driving end-to-end sourcing and procurement transformations for global enterprises.</p>
+      <p>From configuring Source-to-Contract solutions at Ernst & Young to managing Procure-to-Pay implementations at Infosys, I bring deep technical expertise paired with a strong understanding of business processes. My approach combines meticulous solution design with clear stakeholder communication to deliver results that matter.</p>
+      <p>Armed with an MSc in Business Information and Analytics Systems from University College Cork, I bridge the gap between technology and business value.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">8<span class="accent">+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Global Firms</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">SAP Certifications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Degrees</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" class="reveal">
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Where I've<br>made impact.</h2>
+  <div class="section-divider"></div>
+
+  <div class="timeline">
+    <!-- EY -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-header">
+        <div class="timeline-company">
+          <div class="company-logo ey">EY</div>
+          <div class="company-info">
+            <h3>Ernst & Young</h3>
+            <span class="role">Senior Consultant</span>
+          </div>
+        </div>
+        <span class="timeline-date">Sep 2022 &mdash; Present</span>
+      </div>
+      <div class="timeline-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        Dublin, Ireland
+      </div>
+      <div class="timeline-highlights">
+        <span class="highlight-tag">Source to Contract</span>
+        <span class="highlight-tag">S4HANA Integration</span>
+        <span class="highlight-tag">Data Migration</span>
+        <span class="highlight-tag">Analytics</span>
+      </div>
+      <button class="expand-btn" onclick="toggleDetails(this)">
+        View details
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="timeline-details">
+        <ul>
+          <li>Built SAP Ariba Source to Contracts solution for a major client</li>
+          <li>Conducted workshops with the client to understand business scenarios and design solutions</li>
+          <li>Built Business Process Design Documents and Configurational Rationale Documents</li>
+          <li>Collaborated with CIG and S4HANA teams to build master data integration</li>
+          <li>Migrated contract data from legacy systems by collecting, cleansing, and loading data</li>
+          <li>Built custom reports in SAP Ariba analytical reporting platform</li>
+          <li>Configured RFP approval flow tailored to business needs</li>
+          <li>Led interactions with SAP Ariba Product team for issue resolution</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Infosys -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-header">
+        <div class="timeline-company">
+          <div class="company-logo infosys">IN</div>
+          <div class="company-info">
+            <h3>Infosys Limited</h3>
+            <span class="role">Senior Associate Consultant</span>
+          </div>
+        </div>
+        <span class="timeline-date">Jun 2018 &mdash; Aug 2021</span>
+      </div>
+      <div class="timeline-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        Bangalore, India
+      </div>
+      <div class="timeline-highlights">
+        <span class="highlight-tag">Procure to Pay</span>
+        <span class="highlight-tag">Business Network</span>
+        <span class="highlight-tag">EDI Integration</span>
+        <span class="highlight-tag">Spend Analysis</span>
+      </div>
+      <button class="expand-btn" onclick="toggleDetails(this)">
+        View details
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="timeline-details">
+        <ul>
+          <li>Supported SAP Ariba Procure to Pay Solution implementation</li>
+          <li>Managed and resolved issues across Contracts, POs, Invoices, and IR documents</li>
+          <li>Managed SAP Ariba Business Network on the buyer side</li>
+          <li>Created analytical reports for spend analysis and vendor performance</li>
+          <li>Collaborated with SAP Ariba team and suppliers for EDI integration</li>
+          <li>Led stakeholder communication via team meetings</li>
+          <li>Provided post-implementation support and end-user training</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Wipro -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-header">
+        <div class="timeline-company">
+          <div class="company-logo wipro">W</div>
+          <div class="company-info">
+            <h3>Wipro Ltd</h3>
+            <span class="role">Associate Consultant</span>
+          </div>
+        </div>
+        <span class="timeline-date">Nov 2015 &mdash; Apr 2018</span>
+      </div>
+      <div class="timeline-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        India
+      </div>
+      <div class="timeline-highlights">
+        <span class="highlight-tag">Ariba On-Premise</span>
+        <span class="highlight-tag">Guided Buying</span>
+        <span class="highlight-tag">Supplier Network</span>
+      </div>
+      <button class="expand-btn" onclick="toggleDetails(this)">
+        View details
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="timeline-details">
+        <ul>
+          <li>Configured and managed system users</li>
+          <li>Resolved integration issues between Ariba On-Premise, On-Demand, and Guided Buying</li>
+          <li>Managed the supplier network</li>
+          <li>Generated functional and technical design documents</li>
+          <li>Conducted testing activities in parallel to project execution</li>
+          <li>Addressed customer issues via ServiceNow ticketing tool</li>
+          <li>Conducted end-user training</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education" class="reveal">
+  <p class="section-label">Education</p>
+  <h2 class="section-title">Academic<br>foundations.</h2>
+  <div class="section-divider"></div>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">2021</div>
+      <h3 class="edu-degree">MSc Business Information & Analytics Systems</h3>
+      <p class="edu-school">University College Cork, Ireland</p>
+      <div class="edu-modules">
+        <span class="module-tag">Design Thinking</span>
+        <span class="module-tag">Python</span>
+        <span class="module-tag">R Programming</span>
+        <span class="module-tag">Predictive Analytics</span>
+        <span class="module-tag">Data Visualisation</span>
+        <span class="module-tag">AWS Cloud</span>
+        <span class="module-tag">Project Management</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2015</div>
+      <h3 class="edu-degree">B.Tech Computer Science & Engineering</h3>
+      <p class="edu-school">Cochin University of Science and Technology, India</p>
+      <div class="edu-modules">
+        <span class="module-tag">Algorithms</span>
+        <span class="module-tag">C++ / Java</span>
+        <span class="module-tag">Database Systems</span>
+        <span class="module-tag">Computer Networks</span>
+        <span class="module-tag">Operating Systems</span>
+        <span class="module-tag">Security</span>
+        <span class="module-tag">Compiler Design</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="certs-section">
+    <p class="section-label" style="margin-bottom: 24px;">Certifications</p>
+    <div class="cert-card">
+      <div class="cert-badge">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      </div>
+      <div class="cert-info">
+        <h4>SAP Certified Application Associate &mdash; SAP Ariba Sourcing</h4>
+        <span>2024</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      </div>
+      <div class="cert-info">
+        <h4>SAP Certified Application Associate &mdash; SAP Ariba Procurement</h4>
+        <span>2021</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="reveal">
+  <p class="section-label">Skills</p>
+  <h2 class="section-title">Technical<br>toolkit.</h2>
+  <div class="section-divider"></div>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-icon app">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+      </div>
+      <h3>Applications</h3>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span>SAP Ariba Sourcing</span>
+          <div class="skill-bar-container"><div class="skill-bar blue" style="--level: 95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span>SAP Ariba Procurement</span>
+          <div class="skill-bar-container"><div class="skill-bar blue" style="--level: 92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span>SAP Ariba SLP</span>
+          <div class="skill-bar-container"><div class="skill-bar blue" style="--level: 80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span>S4HANA</span>
+          <div class="skill-bar-container"><div class="skill-bar blue" style="--level: 55%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-icon lang">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      </div>
+      <h3>Languages</h3>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span>Python</span>
+          <div class="skill-bar-container"><div class="skill-bar green" style="--level: 75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span>Java</span>
+          <div class="skill-bar-container"><div class="skill-bar green" style="--level: 65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span>HTML & CSS</span>
+          <div class="skill-bar-container"><div class="skill-bar green" style="--level: 70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span>MySQL</span>
+          <div class="skill-bar-container"><div class="skill-bar green" style="--level: 70%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-icon tools">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+      </div>
+      <h3>Tools & Platforms</h3>
+      <div class="skill-list">
+        <div class="skill-item">
+          <span>ServiceNow</span>
+          <div class="skill-bar-container"><div class="skill-bar orange" style="--level: 85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span>Solution Manager</span>
+          <div class="skill-bar-container"><div class="skill-bar orange" style="--level: 80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span>Microsoft Excel</span>
+          <div class="skill-bar-container"><div class="skill-bar orange" style="--level: 88%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SURPRISE: JOURNEY MAP ===== -->
+<section id="journey" class="reveal">
+  <p class="section-label">The Journey</p>
+  <h2 class="section-title">A decade of<br>growth.</h2>
+  <div class="section-divider"></div>
+
+  <div class="journey-track">
+    <div class="journey-node">
+      <div class="journey-pip"></div>
+      <div class="journey-year">2015</div>
+      <div class="journey-label">B.Tech Graduate</div>
+      <div class="journey-sublabel">Cochin University</div>
+    </div>
+    <div class="journey-node">
+      <div class="journey-pip"></div>
+      <div class="journey-year">2015</div>
+      <div class="journey-label">Joined Wipro</div>
+      <div class="journey-sublabel">Associate Consultant</div>
+    </div>
+    <div class="journey-node">
+      <div class="journey-pip"></div>
+      <div class="journey-year">2018</div>
+      <div class="journey-label">Joined Infosys</div>
+      <div class="journey-sublabel">Senior Associate</div>
+    </div>
+    <div class="journey-node">
+      <div class="journey-pip"></div>
+      <div class="journey-year">2021</div>
+      <div class="journey-label">MSc from UCC</div>
+      <div class="journey-sublabel">Business Analytics</div>
+    </div>
+    <div class="journey-node">
+      <div class="journey-pip"></div>
+      <div class="journey-year">2021</div>
+      <div class="journey-label">SAP Certified</div>
+      <div class="journey-sublabel">Ariba Procurement</div>
+    </div>
+    <div class="journey-node">
+      <div class="journey-pip"></div>
+      <div class="journey-year">2022</div>
+      <div class="journey-label">Joined EY</div>
+      <div class="journey-sublabel">Senior Consultant</div>
+    </div>
+    <div class="journey-node">
+      <div class="journey-pip"></div>
+      <div class="journey-year">2024</div>
+      <div class="journey-label">SAP Certified</div>
+      <div class="journey-sublabel">Ariba Sourcing</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="reveal">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's connect.</h2>
+  <div class="section-divider" style="margin: 0 auto 24px;"></div>
+  <p style="color: var(--text-secondary); font-size: 17px; max-width: 480px; margin: 0 auto;">
+    Open to new opportunities and collaborations. Feel free to reach out.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:deepafrancis37@gmail.com" class="contact-card">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      <span>deepafrancis37@gmail.com</span>
+    </a>
+    <a href="https://www.linkedin.com/in/deepa-francis-569688109/" target="_blank" class="contact-card">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+      <span>LinkedIn</span>
+    </a>
+    <a href="tel:+353872042119" class="contact-card">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span>(+353) 872 042 119</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>Deepa Francis &mdash; 2026</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Mobile nav toggle
+  function toggleMobileNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Expand/collapse experience details
+  function toggleDetails(btn) {
+    const details = btn.nextElementSibling;
+    details.classList.toggle('open');
+    btn.classList.toggle('open');
+    btn.firstChild.textContent = details.classList.contains('open') ? 'Hide details' : 'View details';
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  function updateActiveNav() {
+    const scrollY = window.scrollY + 100;
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+      if (scrollY >= top && scrollY < top + height) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  function checkReveal() {
+    reveals.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 80) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  // Skill bar animation
+  function animateSkillBars() {
+    document.querySelectorAll('.skill-bar').forEach(bar => {
+      const rect = bar.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 40) {
+        bar.classList.add('animated');
+      }
+    });
+  }
+
+  // Close mobile nav on link click
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    updateActiveNav();
+    checkReveal();
+    animateSkillBars();
+  });
+
+  // Initial check
+  updateActiveNav();
+  checkReveal();
+  animateSkillBars();
+</script>
+
+</body>
+</html>
